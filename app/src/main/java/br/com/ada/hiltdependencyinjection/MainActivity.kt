@@ -13,20 +13,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import br.com.ada.hiltdependencyinjection.database.DatabaseAdapter
 import br.com.ada.hiltdependencyinjection.database.DatabaseService
+import br.com.ada.hiltdependencyinjection.hilt.CallInterceptor
+import br.com.ada.hiltdependencyinjection.hilt.ResponseInterceptor
+import br.com.ada.hiltdependencyinjection.network.NetworkAdapter
+import br.com.ada.hiltdependencyinjection.network.NetworkService
 import br.com.ada.hiltdependencyinjection.ui.theme.HiltDependencyInjectionTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 /**
 
- - Basics:
-    - Setup Hilt - done
-    - Application Class
-    - AndroidEntryPoint
-    - 3 types of Injection:
-        - Constructor
-        - Field
-        - Method
+Modules:
+- Code setup
+- Modules
+- Interface injection with @Binds
+- Instance injection with @Provides
+- Qualifiers - Same types multiple bindings
+- Providing Context
 
  */
 @AndroidEntryPoint
@@ -34,6 +37,10 @@ class MainActivity : ComponentActivity() {
 
     //Field injection
     @Inject lateinit var databaseAdapter: DatabaseAdapter
+//    @Inject lateinit var networkAdapter: NetworkAdapter
+    @ResponseInterceptor
+    @Inject lateinit var networkService: NetworkService
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,6 +53,8 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.padding(innerPadding)
                     )
                     databaseAdapter.log("Hello Hilt")
+//                    networkAdapter.log("Interface binding")
+                    networkService.performNetworkCall()
                 }
             }
         }
