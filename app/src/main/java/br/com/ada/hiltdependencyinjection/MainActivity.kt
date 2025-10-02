@@ -11,12 +11,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import br.com.ada.hiltdependencyinjection.database.DatabaseAdapter
+import br.com.ada.hiltdependencyinjection.database.DatabaseService
 import br.com.ada.hiltdependencyinjection.ui.theme.HiltDependencyInjectionTheme
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 /**
 
  - Basics:
-    - Setup Hilt
+    - Setup Hilt - done
     - Application Class
     - AndroidEntryPoint
     - 3 types of Injection:
@@ -25,7 +29,12 @@ import br.com.ada.hiltdependencyinjection.ui.theme.HiltDependencyInjectionTheme
         - Method
 
  */
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    //Field injection
+    @Inject lateinit var databaseAdapter: DatabaseAdapter
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -36,9 +45,16 @@ class MainActivity : ComponentActivity() {
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
                     )
+                    databaseAdapter.log("Hello Hilt")
                 }
             }
         }
+    }
+
+    // Method injection
+    @Inject
+    fun directToDatabase(databaseService: DatabaseService) {
+        databaseService.log("Method injection")
     }
 }
 
