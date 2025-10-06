@@ -1,9 +1,11 @@
 package br.com.ada.hiltdependencyinjection
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -13,13 +15,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import br.com.ada.hiltdependencyinjection.database.DatabaseAdapter
 import br.com.ada.hiltdependencyinjection.database.DatabaseService
+import br.com.ada.hiltdependencyinjection.di.TAG
 import br.com.ada.hiltdependencyinjection.hilt.CallInterceptor
 import br.com.ada.hiltdependencyinjection.hilt.ResponseInterceptor
 import br.com.ada.hiltdependencyinjection.network.NetworkAdapter
 import br.com.ada.hiltdependencyinjection.network.NetworkService
+import br.com.ada.hiltdependencyinjection.stats.StatsViewModel
 import br.com.ada.hiltdependencyinjection.ui.theme.HiltDependencyInjectionTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import kotlin.getValue
 
 /**
 
@@ -52,6 +57,7 @@ class MainActivity : ComponentActivity() {
     @ResponseInterceptor
     @Inject lateinit var networkService3: NetworkService
 
+    private val statsViewModel by viewModels<StatsViewModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,6 +74,11 @@ class MainActivity : ComponentActivity() {
                     networkService1.performNetworkCall()
                     networkService2.performNetworkCall()
                     networkService3.performNetworkCall()
+
+                    statsViewModel.statsLiveData.observe(this) { stats ->
+                        Log.d(TAG, "Stats: $stats")
+                    }
+                    statsViewModel.startStatsCollection()
                 }
             }
         }
