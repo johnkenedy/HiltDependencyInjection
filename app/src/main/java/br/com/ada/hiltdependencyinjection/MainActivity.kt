@@ -23,13 +23,18 @@ import javax.inject.Inject
 
 /**
 
-Modules:
-- Code setup
-- Modules
-- Interface injection with @Binds
-- Instance injection with @Provides
-- Qualifiers - Same types multiple bindings
-- Providing Context
+by default bindings are unscoped - that means that every time we
+inject a type, we get a new instance.
+
+Scopes:
+
+- Singleton                  - ApplicationComponent
+- ActivityRetainedScoped     - ActivityRetainedComponent
+- ActivityScoped             - ActivityComponent
+- FragmentScoped             - FragmentComponent
+- ViewScoped                 - ViewComponent
+- ServiceScoped              - ServiceComponent
+
 
  */
 @AndroidEntryPoint
@@ -39,7 +44,13 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var databaseAdapter: DatabaseAdapter
 //    @Inject lateinit var networkAdapter: NetworkAdapter
     @ResponseInterceptor
-    @Inject lateinit var networkService: NetworkService
+    @Inject lateinit var networkService1: NetworkService
+
+    @ResponseInterceptor
+    @Inject lateinit var networkService2: NetworkService
+
+    @ResponseInterceptor
+    @Inject lateinit var networkService3: NetworkService
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -54,7 +65,9 @@ class MainActivity : ComponentActivity() {
                     )
                     databaseAdapter.log("Hello Hilt")
 //                    networkAdapter.log("Interface binding")
-                    networkService.performNetworkCall()
+                    networkService1.performNetworkCall()
+                    networkService2.performNetworkCall()
+                    networkService3.performNetworkCall()
                 }
             }
         }
